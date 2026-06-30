@@ -1,0 +1,1013 @@
+{
+  "jobId": "default",
+  "status": "ready",
+  "applicationProfile": {
+    "applicationType": "HTML_UI",
+    "frameworkSignals": {
+      "springBoot": true,
+      "restController": true,
+      "mvcController": false,
+      "uiFramework": "HTML",
+      "hasUi": true,
+      "legacyEnterprise": false,
+      "openApiSpec": null,
+      "springBootPackage": "com.example.project"
+    },
+    "recommendedFunctionalTools": [
+      "PLAYWRIGHT",
+      "SELENIUM",
+      "MOCK_MVC"
+    ],
+    "endpoints": [
+      {
+        "method": "GET",
+        "path": "/all",
+        "source_file": "AuthController.java",
+        "controller": "AuthController",
+        "route_type": "rest_api"
+      },
+      {
+        "method": "GET",
+        "path": "/get",
+        "source_file": "AuthController.java",
+        "controller": "AuthController",
+        "route_type": "rest_api"
+      },
+      {
+        "method": "GET",
+        "path": "/profile",
+        "source_file": "AuthController.java",
+        "controller": "AuthController",
+        "route_type": "rest_api"
+      },
+      {
+        "method": "POST",
+        "path": "/add",
+        "source_file": "AuthController.java",
+        "controller": "AuthController",
+        "route_type": "rest_api"
+      },
+      {
+        "method": "PUT",
+        "path": "/update",
+        "source_file": "AuthController.java",
+        "controller": "AuthController",
+        "route_type": "rest_api"
+      },
+      {
+        "method": "DELETE",
+        "path": "/delete",
+        "source_file": "AuthController.java",
+        "controller": "AuthController",
+        "route_type": "rest_api"
+      }
+    ],
+    "uiRoutes": [
+      {
+        "route": "/",
+        "source_file": "index.html",
+        "page_type": "spa_route",
+        "component": "LoginPage"
+      },
+      {
+        "route": "/profile",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "component": "ProfilePage"
+      },
+      {
+        "route": "/register",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "component": "RegistrationPage"
+      }
+    ],
+    "runtime": {
+      "requiresServerStartup": true,
+      "defaultPort": 8080,
+      "allocatedPort": 57930,
+      "baseUrl": "http://localhost:61069"
+    },
+    "_existing_tests_for_validation": {
+      "MOCK_MVC": [
+        "src/test/java/com/example/project/ProjectApplicationTests.java"
+      ]
+    },
+    "_live_crawl": {
+      "base_url": "http://localhost:61069",
+      "page_count": 3,
+      "routes": [
+        "/",
+        "/profile",
+        "/register"
+      ]
+    }
+  },
+  "testPlan": {
+    "strategy": "source_analyzed_functional_tests",
+    "planning": {
+      "mode": "deterministic_source_analysis",
+      "llmEnhanced": false,
+      "schemaVersion": "functional-test-plan.v3",
+      "endpointsDetected": 6,
+      "uiRoutesDetected": 3,
+      "pagesAnalyzed": 6,
+      "message": "Generated from deep source analysis: 6 API endpoint(s), 3 UI route(s), 6 page(s) analyzed for forms/fields/headings. Tests use actual form field names, page titles, and business flows.",
+      "llmProvider": "offline"
+    },
+    "tests": [
+      {
+        "name": "Verify / displays heading Sign in to your account",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/",
+        "source_file": "index.html",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Sign in to your account"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Enter email\"]",
+            "value": "test@example.com"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Enter password\"]",
+            "value": "TestPassword123!"
+          },
+          {
+            "type": "click",
+            "locator": "button:has-text(\"Login\"), input[type=submit], button"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "500"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Exception"
+          }
+        ],
+        "component": "LoginPage"
+      },
+      {
+        "name": "Page / renders without errors",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/",
+        "source_file": "index.html",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Sign in to your account"
+          }
+        ]
+      },
+      {
+        "name": "Submit empty form on / shows validation error",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/",
+        "source_file": "index.html",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/"
+          },
+          {
+            "type": "click",
+            "locator": "button:has-text(\"Login\"), input[type=submit], button"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "500 Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ],
+        "component": "LoginPage"
+      },
+      {
+        "name": "Verify / displays heading Sign in to your account",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/",
+        "source_file": "index.html",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Sign in to your account"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Enter email\"]",
+            "value": "test@example.com"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Enter password\"]",
+            "value": "TestPassword123!"
+          },
+          {
+            "type": "click",
+            "locator": "button:has-text(\"Login\"), input[type=submit], button"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "500"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Exception"
+          }
+        ],
+        "component": "LoginPage"
+      },
+      {
+        "name": "Page / renders without errors",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/",
+        "source_file": "index.html",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Sign in to your account"
+          }
+        ]
+      },
+      {
+        "name": "Submit empty form on / shows validation error",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/",
+        "source_file": "index.html",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/"
+          },
+          {
+            "type": "click",
+            "locator": "button:has-text(\"Login\"), input[type=submit], button"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "500 Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ],
+        "component": "LoginPage"
+      },
+      {
+        "name": "Verify /profile displays heading Profile Information",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/profile",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/profile"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Profile Information"
+          }
+        ],
+        "component": "ProfilePage"
+      },
+      {
+        "name": "Page /profile renders without errors",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/profile",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/profile"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Profile Information"
+          }
+        ]
+      },
+      {
+        "name": "Verify /profile displays heading Profile Information",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/profile",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/profile"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Profile Information"
+          }
+        ],
+        "component": "ProfilePage"
+      },
+      {
+        "name": "Page /profile renders without errors",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/profile",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/profile"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Profile Information"
+          }
+        ]
+      },
+      {
+        "name": "Verify /register displays heading Registration",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/register",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/register"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Registration"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Firstname\"]",
+            "value": "Firstname"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Lastname\"]",
+            "value": "Lastname"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Email\"]",
+            "value": "test@example.com"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Password\"]",
+            "value": "TestPassword123!"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Birthdate\"]",
+            "value": "2026-01-15"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Phone\"]",
+            "value": "Phone"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Address\"]",
+            "value": "Address"
+          },
+          {
+            "type": "click",
+            "locator": "button:has-text(\"Register\"), input[type=submit], button"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "500"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Exception"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "a[href*='/']"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "a[href*='/']"
+          }
+        ],
+        "component": "RegistrationPage"
+      },
+      {
+        "name": "Page /register renders without errors",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/register",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/register"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Registration"
+          }
+        ]
+      },
+      {
+        "name": "Submit empty form on /register shows validation error",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/register",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/register"
+          },
+          {
+            "type": "click",
+            "locator": "button:has-text(\"Register\"), input[type=submit], button"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "500 Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ],
+        "component": "RegistrationPage"
+      },
+      {
+        "name": "Verify /register displays heading Registration",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/register",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/register"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Registration"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Firstname\"]",
+            "value": "Firstname"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Lastname\"]",
+            "value": "Lastname"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Email\"]",
+            "value": "test@example.com"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Password\"]",
+            "value": "TestPassword123!"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Birthdate\"]",
+            "value": "2026-01-15"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Phone\"]",
+            "value": "Phone"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Address\"]",
+            "value": "Address"
+          },
+          {
+            "type": "click",
+            "locator": "button:has-text(\"Register\"), input[type=submit], button"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "500"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Exception"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "a[href*='/']"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "a[href*='/']"
+          }
+        ],
+        "component": "RegistrationPage"
+      },
+      {
+        "name": "Page /register renders without errors",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/register",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/register"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Registration"
+          }
+        ]
+      },
+      {
+        "name": "Submit empty form on /register shows validation error",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/register",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/register"
+          },
+          {
+            "type": "click",
+            "locator": "button:has-text(\"Register\"), input[type=submit], button"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "500 Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ],
+        "component": "RegistrationPage"
+      },
+      {
+        "name": "Spring Boot application context loads (com.example.project)",
+        "tool": "MOCK_MVC",
+        "type": "mvc",
+        "path": "/",
+        "expectedStatus": 200,
+        "source_file": "SpringBootApplication",
+        "controller": "com.example.project"
+      },
+      {
+        "name": "MockMVC: GET /all returns 2xx (AuthController)",
+        "tool": "MOCK_MVC",
+        "type": "mvc",
+        "path": "/all",
+        "expectedStatus": 200,
+        "method": "GET",
+        "source_file": "AuthController.java",
+        "controller": "AuthController"
+      },
+      {
+        "name": "MockMVC: GET /get returns 2xx (AuthController)",
+        "tool": "MOCK_MVC",
+        "type": "mvc",
+        "path": "/get",
+        "expectedStatus": 200,
+        "method": "GET",
+        "source_file": "AuthController.java",
+        "controller": "AuthController"
+      },
+      {
+        "name": "MockMVC: GET /profile returns 2xx (AuthController)",
+        "tool": "MOCK_MVC",
+        "type": "mvc",
+        "path": "/profile",
+        "expectedStatus": 200,
+        "method": "GET",
+        "source_file": "AuthController.java",
+        "controller": "AuthController"
+      },
+      {
+        "name": "MockMVC: POST /add returns 2xx (AuthController)",
+        "tool": "MOCK_MVC",
+        "type": "mvc",
+        "path": "/add",
+        "expectedStatus": 200,
+        "method": "POST",
+        "source_file": "AuthController.java",
+        "controller": "AuthController"
+      },
+      {
+        "name": "MockMVC: PUT /update returns 2xx (AuthController)",
+        "tool": "MOCK_MVC",
+        "type": "mvc",
+        "path": "/update",
+        "expectedStatus": 200,
+        "method": "PUT",
+        "source_file": "AuthController.java",
+        "controller": "AuthController"
+      },
+      {
+        "name": "MockMVC: DELETE /delete returns 2xx (AuthController)",
+        "tool": "MOCK_MVC",
+        "type": "mvc",
+        "path": "/delete",
+        "expectedStatus": 200,
+        "method": "DELETE",
+        "source_file": "AuthController.java",
+        "controller": "AuthController"
+      }
+    ]
+  },
+  "generatedFiles": [
+    "mockmvc/GeneratedMockMvcFunctionalTest.java",
+    "playwright/functional.spec.ts",
+    "playwright/package.json",
+    "playwright/playwright.config.ts",
+    "selenium/src/test/java/GeneratedSeleniumFunctionalTest.java",
+    "selenium/pom.xml"
+  ],
+  "runtime": {
+    "status": "ready",
+    "executionMode": "external_validation",
+    "containerRequired": false,
+    "containerAvailable": false,
+    "containerBinary": null,
+    "appStartCommand": "java -jar target/*.jar --server.port=57930",
+    "runnerCommands": [
+      {
+        "tool": "PLAYWRIGHT",
+        "command": "docker run --rm -v C:\\migrations\\workspace_restores\\77037e7c-ad3f-4194-b23f-a49423d596eb\\tests-20260630-090646-105ca98b\\.functional_tests:/work -w /work/playwright mcr.microsoft.com/playwright npx playwright test --reporter=html,junit"
+      },
+      {
+        "tool": "SELENIUM",
+        "command": "docker run --rm -p 4444:4444 selenium/standalone-chrome"
+      }
+    ],
+    "baseUrl": "http://localhost:57930",
+    "containerBaseUrl": "http://host.docker.internal:57930",
+    "message": "External validation mode \u2014 the application will be built, started on a dynamic port, and real test runners will execute against the live app."
+  },
+  "execution": {
+    "status": "passed",
+    "message": "External validation (app server on http://localhost:57930): 11 tests run, 11 passed, 0 failed.",
+    "startup": {
+      "required": true,
+      "started": true,
+      "cmd": [
+        "java",
+        "--add-opens",
+        "java.base/java.lang=ALL-UNNAMED",
+        "--add-opens",
+        "java.base/java.util=ALL-UNNAMED",
+        "--add-opens",
+        "java.base/java.lang.reflect=ALL-UNNAMED",
+        "--add-opens",
+        "java.base/java.text=ALL-UNNAMED",
+        "--add-opens",
+        "java.base/java.io=ALL-UNNAMED",
+        "--add-opens",
+        "java.base/java.net=ALL-UNNAMED",
+        "--add-opens",
+        "java.base/java.nio=ALL-UNNAMED",
+        "--add-opens",
+        "java.base/sun.security.ssl=ALL-UNNAMED",
+        "-XX:+IgnoreUnrecognizedVMOptions",
+        "-jar",
+        "C:\\migrations\\migration_job_copies\\7dc7666b7d8e48428ac0aa1e58d12b1c-original\\target\\project-0.0.1-SNAPSHOT.jar",
+        "--server.port=57930",
+        "--spring.datasource.driver-class-name=org.h2.Driver",
+        "--spring.datasource.url=jdbc:h2:mem:javaapex_test;DB_CLOSE_DELAY=-1;MODE=MySQL",
+        "--spring.datasource.initialization-mode=never",
+        "--spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.H2Dialect",
+        "--spring.jpa.hibernate.ddl-auto=update"
+      ],
+      "port": 57930,
+      "baseUrl": "http://localhost:57930",
+      "message": "Application started on dynamic port 57930."
+    },
+    "runners": [
+      {
+        "tool": "PLAYWRIGHT",
+        "cmd": [
+          "C:\\Windows\\system32\\cmd.exe",
+          "/c",
+          "C:\\Program Files\\nodejs\\npx.CMD",
+          "playwright",
+          "test",
+          "--reporter=html,junit",
+          "--browser=chromium"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_sec": 7.998,
+        "output": "<testsuites id=\"\" name=\"\" tests=\"5\" failures=\"0\" skipped=\"0\" errors=\"0\" time=\"6.6589409999999996\">\n<testsuite name=\"functional.spec.ts\" timestamp=\"2026-06-30T09:08:24.795Z\" hostname=\"chromium\" tests=\"5\" failures=\"0\" skipped=\"0\" time=\"5.71\" errors=\"0\">\n<testcase name=\"Dynamic UI tests (live DOM crawl) \u203a home page loads and renders\" classname=\"functional.spec.ts\" time=\"1.01\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Dynamic-UI-test-d2ee8-home-page-loads-and-renders-chromium\\test-finished-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Dynamic-UI-test-d2ee8-home-page-loads-and-renders-chromium\\trace.zip]]\n]]>\n</system-out>\n</testcase>\n<testcase name=\"Dynamic UI tests (live DOM crawl) \u203a home navigates to /register\" classname=\"functional.spec.ts\" time=\"1.476\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Dynamic-UI-test-b8ede--home-navigates-to-register-chromium\\test-finished-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Dynamic-UI-test-b8ede--home-navigates-to-register-chromium\\trace.zip]]\n]]>\n</system-out>\n</testcase>\n<testcase name=\"Dynamic UI tests (live DOM crawl) \u203a profile page loads and renders\" classname=\"functional.spec.ts\" time=\"0.881\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Dynamic-UI-test-371ff-file-page-loads-and-renders-chromium\\test-finished-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Dynamic-UI-test-371ff-file-page-loads-and-renders-chromium\\trace.zip]]\n]]>\n</system-out>\n</testcase>\n<testcase name=\"Dynamic UI tests (live DOM crawl) \u203a profile navigates to /register\" classname=\"functional.spec.ts\" time=\"1.423\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Dynamic-UI-test-08899-ofile-navigates-to-register-chromium\\test-finished-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Dynamic-UI-test-08899-ofile-navigates-to-register-chromium\\trace.zip]]\n]]>\n</system-out>\n</testcase>\n<testcase name=\"Dynamic UI tests (live DOM crawl) \u203a register page loads and renders\" classname=\"functional.spec.ts\" time=\"0.92\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Dynamic-UI-test-75639-ster-page-loads-and-renders-chromium\\test-finished-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Dynamic-UI-test-75639-ster-page-loads-and-renders-chromium\\trace.zip]]\n]]>\n</system-out>\n</testcase>\n</testsuite>\n</testsuites>\n\nTo open last HTML report run:\n\n  npx playwright show-report",
+        "output_tail": "476\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Dynamic-UI-test-b8ede--home-navigates-to-register-chromium\\test-finished-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Dynamic-UI-test-b8ede--home-navigates-to-register-chromium\\trace.zip]]\n]]>\n</system-out>\n</testcase>\n<testcase name=\"Dynamic UI tests (live DOM crawl) \u203a profile page loads and renders\" classname=\"functional.spec.ts\" time=\"0.881\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Dynamic-UI-test-371ff-file-page-loads-and-renders-chromium\\test-finished-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Dynamic-UI-test-371ff-file-page-loads-and-renders-chromium\\trace.zip]]\n]]>\n</system-out>\n</testcase>\n<testcase name=\"Dynamic UI tests (live DOM crawl) \u203a profile navigates to /register\" classname=\"functional.spec.ts\" time=\"1.423\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Dynamic-UI-test-08899-ofile-navigates-to-register-chromium\\test-finished-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Dynamic-UI-test-08899-ofile-navigates-to-register-chromium\\trace.zip]]\n]]>\n</system-out>\n</testcase>\n<testcase name=\"Dynamic UI tests (live DOM crawl) \u203a register page loads and renders\" classname=\"functional.spec.ts\" time=\"0.92\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Dynamic-UI-test-75639-ster-page-loads-and-renders-chromium\\test-finished-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Dynamic-UI-test-75639-ster-page-loads-and-renders-chromium\\trace.zip]]\n]]>\n</system-out>\n</testcase>\n</testsuite>\n</testsuites>\n\nTo open last HTML report run:\n\n  npx playwright show-report",
+        "tests_run": 5,
+        "tests_passed": 5,
+        "tests_failed": 0,
+        "executed": true,
+        "status": "passed",
+        "report_available": true,
+        "report_tool": "playwright"
+      },
+      {
+        "tool": "SELENIUM",
+        "cmd": [
+          "C:\\Windows\\system32\\cmd.exe",
+          "/c",
+          "C:\\Users\\Afzal\\.m2\\wrapper\\dists\\apache-maven-3.9.11-bin\\6mqf5t809d9geo83kj4ttckcbc\\apache-maven-3.9.11\\bin\\mvn.cmd",
+          "test"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_sec": 11.432,
+        "output": "[INFO] Scanning for projects...\r\n[INFO] \r\n[INFO] -----< com.javaapex.functional:javaapex-selenium-functional-tests >-----\r\n[INFO] Building javaapex-selenium-functional-tests 1.0.0\r\n[INFO]   from pom.xml\r\n[INFO] --------------------------------[ jar ]---------------------------------\r\n[INFO] \r\n[INFO] --- resources:3.3.1:resources (default-resources) @ javaapex-selenium-functional-tests ---\r\n[INFO] skip non existing resourceDirectory C:\\migrations\\workspace_restores\\77037e7c-ad3f-4194-b23f-a49423d596eb\\tests-20260630-090646-105ca98b\\.functional_tests\\selenium\\src\\main\\resources\r\n[INFO] \r\n[INFO] --- compiler:3.13.0:compile (default-compile) @ javaapex-selenium-functional-tests ---\r\n[INFO] No sources to compile\r\n[INFO] \r\n[INFO] --- resources:3.3.1:testResources (default-testResources) @ javaapex-selenium-functional-tests ---\r\n[INFO] skip non existing resourceDirectory C:\\migrations\\workspace_restores\\77037e7c-ad3f-4194-b23f-a49423d596eb\\tests-20260630-090646-105ca98b\\.functional_tests\\selenium\\src\\test\\resources\r\n[INFO] \r\n[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ javaapex-selenium-functional-tests ---\r\n[INFO] Recompiling the module because of changed source code.\r\n[INFO] Compiling 1 source file with javac [debug target 17] to target\\test-classes\r\n[WARNING] location of system modules is not set in conjunction with -source 17\n  not setting the location of system modules may lead to class files that cannot run on JDK 17\n    --release 17 is recommended instead of -source 17 -target 17 because it sets the location of system modules automatically\r\n[INFO] \r\n[INFO] --- surefire:3.2.5:test (default-test) @ javaapex-selenium-functional-tests ---\r\n[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider\r\n[INFO] \r\n[INFO] -------------------------------------------------------\r\n[INFO]  T E S T S\r\n[INFO] -------------------------------------------------------\r\n[INFO] Running GeneratedSeleniumFunctionalTest\r\n[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.996 s -- in GeneratedSeleniumFunctionalTest\r\n[INFO] \r\n[INFO] Results:\r\n[INFO] \r\n[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0\r\n[INFO] \r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] BUILD SUCCESS\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] Total time:  10.417 s\r\n[INFO] Finished at: 2026-06-30T14:38:42+05:30\r\n[INFO] ------------------------------------------------------------------------\r\nWARNING: A terminally deprecated method in sun.misc.Unsafe has been called\nWARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/C:/Users/Afzal/.m2/wrapper/dists/apache-maven-3.9.11-bin/6mqf5t809d9geo83kj4ttckcbc/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)\nWARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner\nWARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release\r\nSLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\r\nSLF4J: Defaulting to no-operation (NOP) logger implementation\r\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\r\nJun 30, 2026 2:38:35 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 30, 2026 2:38:35 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.199. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJun 30, 2026 2:38:37 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 30, 2026 2:38:37 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.199. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJun 30, 2026 2:38:38 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 30, 2026 2:38:38 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.199. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJun 30, 2026 2:38:40 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 30, 2026 2:38:40 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.199. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJun 30, 2026 2:38:41 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 30, 2026 2:38:41 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.199. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.",
+        "output_tail": "omiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.199. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJun 30, 2026 2:38:40 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 30, 2026 2:38:40 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.199. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJun 30, 2026 2:38:41 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 30, 2026 2:38:41 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.199. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.",
+        "tests_run": 5,
+        "tests_passed": 5,
+        "tests_failed": 0,
+        "executed": true,
+        "status": "passed",
+        "report_available": true,
+        "report_tool": "allure",
+        "report_url": "/allure-report"
+      },
+      {
+        "tool": "MOCK_MVC",
+        "cmd": [
+          "C:\\Users\\Afzal\\.m2\\wrapper\\dists\\apache-maven-3.9.11-bin\\6mqf5t809d9geo83kj4ttckcbc\\apache-maven-3.9.11\\bin\\mvn.cmd",
+          "-Dtest=GeneratedMockMvcFunctionalTest",
+          "test"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_sec": 2.042,
+        "output": "[INFO] Scanning for projects...\r\n[INFO] \r\n[INFO] ------------------------< com.example:project >-------------------------\r\n[INFO] Building project 0.0.1-SNAPSHOT\r\n[INFO]   from pom.xml\r\n[INFO] --------------------------------[ jar ]---------------------------------\r\n[INFO] \r\n[INFO] --- resources:3.3.1:resources (default-resources) @ project ---\r\n[INFO] Copying 1 resource from src\\main\\resources to target\\classes\r\n[INFO] Copying 0 resource from src\\main\\resources to target\\classes\r\n[INFO] \r\n[INFO] --- compiler:3.11.0:compile (default-compile) @ project ---\r\n[INFO] Nothing to compile - all classes are up to date\r\n[INFO] \r\n[INFO] --- resources:3.3.1:testResources (default-testResources) @ project ---\r\n[INFO] skip non existing resourceDirectory C:\\migrations\\migration_job_copies\\7dc7666b7d8e48428ac0aa1e58d12b1c-original\\src\\test\\resources\r\n[INFO] \r\n[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ project ---\r\n[INFO] Nothing to compile - all classes are up to date\r\n[INFO] \r\n[INFO] --- surefire:3.1.2:test (default-test) @ project ---\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] BUILD FAILURE\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] Total time:  1.010 s\r\n[INFO] Finished at: 2026-06-30T14:38:52+05:30\r\n[INFO] ------------------------------------------------------------------------\r\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.1.2:test (default-test) on project project: No tests matching pattern \"GeneratedMockMvcFunctionalTest\" were executed! (Set -Dsurefire.failIfNoSpecifiedTests=false to ignore this error.) -> [Help 1]\r\n[ERROR] \r\n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\r\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\r\n[ERROR] \r\n[ERROR] For more information about the errors and possible solutions, please read the following articles:\r\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\r\nWARNING: A terminally deprecated method in sun.misc.Unsafe has been called\nWARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/C:/Users/Afzal/.m2/wrapper/dists/apache-maven-3.9.11-bin/6mqf5t809d9geo83kj4ttckcbc/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)\nWARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner\nWARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release",
+        "output_tail": " are up to date\r\n[INFO] \r\n[INFO] --- surefire:3.1.2:test (default-test) @ project ---\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] BUILD FAILURE\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] Total time:  1.010 s\r\n[INFO] Finished at: 2026-06-30T14:38:52+05:30\r\n[INFO] ------------------------------------------------------------------------\r\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.1.2:test (default-test) on project project: No tests matching pattern \"GeneratedMockMvcFunctionalTest\" were executed! (Set -Dsurefire.failIfNoSpecifiedTests=false to ignore this error.) -> [Help 1]\r\n[ERROR] \r\n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\r\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\r\n[ERROR] \r\n[ERROR] For more information about the errors and possible solutions, please read the following articles:\r\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\r\nWARNING: A terminally deprecated method in sun.misc.Unsafe has been called\nWARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/C:/Users/Afzal/.m2/wrapper/dists/apache-maven-3.9.11-bin/6mqf5t809d9geo83kj4ttckcbc/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)\nWARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner\nWARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release",
+        "tests_run": 0,
+        "tests_passed": 0,
+        "tests_failed": 0,
+        "executed": true,
+        "status": "failed"
+      },
+      {
+        "tool": "MOCK_MVC_EXISTING",
+        "cmd": [
+          "C:\\Users\\Afzal\\.m2\\wrapper\\dists\\apache-maven-3.9.11-bin\\6mqf5t809d9geo83kj4ttckcbc\\apache-maven-3.9.11\\bin\\mvn.cmd",
+          "-Dtest=ProjectApplicationTests",
+          "test"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_sec": 6.051,
+        "output": "[INFO] Scanning for projects...\r\n[INFO] \r\n[INFO] ------------------------< com.example:project >-------------------------\r\n[INFO] Building project 0.0.1-SNAPSHOT\r\n[INFO]   from pom.xml\r\n[INFO] --------------------------------[ jar ]---------------------------------\r\n[INFO] \r\n[INFO] --- resources:3.3.1:resources (default-resources) @ project ---\r\n[INFO] Copying 1 resource from src\\main\\resources to target\\classes\r\n[INFO] Copying 0 resource from src\\main\\resources to target\\classes\r\n[INFO] \r\n[INFO] --- compiler:3.11.0:compile (default-compile) @ project ---\r\n[INFO] Nothing to compile - all classes are up to date\r\n[INFO] \r\n[INFO] --- resources:3.3.1:testResources (default-testResources) @ project ---\r\n[INFO] skip non existing resourceDirectory C:\\migrations\\migration_job_copies\\7dc7666b7d8e48428ac0aa1e58d12b1c-original\\src\\test\\resources\r\n[INFO] \r\n[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ project ---\r\n[INFO] Nothing to compile - all classes are up to date\r\n[INFO] \r\n[INFO] --- surefire:3.1.2:test (default-test) @ project ---\r\n[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider\r\n[INFO] \r\n[INFO] -------------------------------------------------------\r\n[INFO]  T E S T S\r\n[INFO] -------------------------------------------------------\r\n[INFO] Running com.example.project.ProjectApplicationTests\r\n14:38:54.674 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.example.project.ProjectApplicationTests]: ProjectApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.\r\n14:38:54.755 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.example.project.ProjectApplication for test class com.example.project.ProjectApplicationTests\r\n14:38:54.863 [main] INFO org.springframework.boot.devtools.restart.RestartApplicationListener -- Restart disabled due to context in which it is running\r\n\r\n  .   ____          _            __ _ _\r\n /\\\\ / ___'_ __ _ _(_)_ __  __ _ \\ \\ \\ \\\r\n( ( )\\___ | '_ | '_| | '_ \\/ _` | \\ \\ \\ \\\r\n \\\\/  ___)| |_)| | | | | || (_| |  ) ) ) )\r\n  '  |____| .__|_| |_|_| |_\\__, | / / / /\r\n =========|_|==============|___/=/_/_/_/\r\n :: Spring Boot ::                (v3.2.0)\r\n\r\n2026-06-30T14:38:55.042+05:30  INFO 14928 --- [           main] c.e.project.ProjectApplicationTests      : Starting ProjectApplicationTests using Java 25.0.3 with PID 14928 (started by Afzal in C:\\migrations\\migration_job_copies\\7dc7666b7d8e48428ac0aa1e58d12b1c-original)\r\n2026-06-30T14:38:55.043+05:30  INFO 14928 --- [           main] c.e.project.ProjectApplicationTests      : No active profile set, falling back to 1 default profile: \"default\"\r\n2026-06-30T14:38:55.485+05:30  INFO 14928 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.\r\n2026-06-30T14:38:55.527+05:30  INFO 14928 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 36 ms. Found 1 JPA repository interface.\r\n2026-06-30T14:38:55.863+05:30  INFO 14928 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]\r\n2026-06-30T14:38:55.904+05:30  INFO 14928 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.3.1.Final\r\n2026-06-30T14:38:55.928+05:30  INFO 14928 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled\r\n2026-06-30T14:38:56.121+05:30  INFO 14928 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer\r\n2026-06-30T14:38:56.141+05:30  INFO 14928 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...\r\n2026-06-30T14:38:56.306+05:30  INFO 14928 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:testdb user=SA\r\n2026-06-30T14:38:56.307+05:30  INFO 14928 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.\r\n2026-06-30T14:38:56.332+05:30  WARN 14928 --- [           main] org.hibernate.orm.deprecation            : HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)\r\n2026-06-30T14:38:56.853+05:30  INFO 14928 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)\r\nHibernate: create table users (id bigint not null, address TEXT, dob date, email TEXT not null, firstname TEXT not null, lastname TEXT not null, password TEXT not null, phone TEXT, primary key (id))\r\nHibernate: alter table if exists users drop constraint if exists user_email_unique\r\nHibernate: alter table if exists users add constraint user_email_unique unique (email)\r\nHibernate: create sequence user_sequence start with 1 increment by 1\r\n2026-06-30T14:38:56.900+05:30  INFO 14928 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'\r\n2026-06-30T14:38:57.078+05:30  INFO 14928 --- [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.\r\n2026-06-30T14:38:57.434+05:30  WARN 14928 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning\r\n2026-06-30T14:38:57.634+05:30  INFO 14928 --- [           main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:testdb'\r\n2026-06-30T14:38:57.675+05:30  INFO 14928 --- [           main] c.e.project.ProjectApplicationTests      : Started ProjectApplicationTests in 2.82 seconds (process running for 3.493)\r\n[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.401 s -- in com.example.project.ProjectApplicationTests\r\n[INFO] \r\n[INFO] Results:\r\n[INFO] \r\n[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0\r\n[INFO] \r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] BUILD SUCCESS\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] Total time:  5.041 s\r\n[INFO] Finished at: 2026-06-30T14:38:58+05:30\r\n[INFO] ------------------------------------------------------------------------\r\nWARNING: A terminally deprecated method in sun.misc.Unsafe has been called\nWARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/C:/Users/Afzal/.m2/wrapper/dists/apache-maven-3.9.11-bin/6mqf5t809d9geo83kj4ttckcbc/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)\nWARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner\nWARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release\r\nWARNING: A restricted method in java.lang.System has been called\r\nWARNING: java.lang.System::load has been called by org.apache.tomcat.jni.Library in an unnamed module (file:/C:/Users/Afzal/.m2/repository/org/apache/tomcat/embed/tomcat-embed-core/10.1.16/tomcat-embed-core-10.1.16.jar)\r\nWARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module\r\nWARNING: Restricted methods will be blocked in a future release unless native access is enabled\r\n\r\nWARNING: A Java agent has been loaded dynamically (C:\\Users\\Afzal\\.m2\\repository\\net\\bytebuddy\\byte-buddy-agent\\1.14.10\\byte-buddy-agent-1.14.10.jar)\r\nWARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning\r\nWARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information\r\nWARNING: Dynamic loading of agents will be disallowed by default in a future release\r\nOpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended",
+        "output_tail": "\nWARNING: A terminally deprecated method in sun.misc.Unsafe has been called\nWARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/C:/Users/Afzal/.m2/wrapper/dists/apache-maven-3.9.11-bin/6mqf5t809d9geo83kj4ttckcbc/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)\nWARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner\nWARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release\r\nWARNING: A restricted method in java.lang.System has been called\r\nWARNING: java.lang.System::load has been called by org.apache.tomcat.jni.Library in an unnamed module (file:/C:/Users/Afzal/.m2/repository/org/apache/tomcat/embed/tomcat-embed-core/10.1.16/tomcat-embed-core-10.1.16.jar)\r\nWARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module\r\nWARNING: Restricted methods will be blocked in a future release unless native access is enabled\r\n\r\nWARNING: A Java agent has been loaded dynamically (C:\\Users\\Afzal\\.m2\\repository\\net\\bytebuddy\\byte-buddy-agent\\1.14.10\\byte-buddy-agent-1.14.10.jar)\r\nWARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning\r\nWARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information\r\nWARNING: Dynamic loading of agents will be disallowed by default in a future release\r\nOpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended",
+        "tests_run": 1,
+        "tests_passed": 1,
+        "tests_failed": 0,
+        "executed": true,
+        "status": "passed",
+        "test_type": "existing"
+      }
+    ],
+    "tests_run": 11,
+    "tests_passed": 11,
+    "tests_failed": 0,
+    "execution_mode": "external_validation",
+    "base_url": "http://localhost:57930",
+    "server_type": "app"
+  },
+  "executionDetails": {
+    "status": "passed",
+    "tests_run": 11,
+    "tests_passed": 11,
+    "tests_failed": 0,
+    "message": "External validation (app server on http://localhost:57930): 11 tests run, 11 passed, 0 failed.",
+    "runners": [
+      {
+        "tool": "PLAYWRIGHT",
+        "cmd": [
+          "C:\\Windows\\system32\\cmd.exe",
+          "/c",
+          "C:\\Program Files\\nodejs\\npx.CMD",
+          "playwright",
+          "test",
+          "--reporter=html,junit",
+          "--browser=chromium"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_sec": 7.998,
+        "output": "<testsuites id=\"\" name=\"\" tests=\"5\" failures=\"0\" skipped=\"0\" errors=\"0\" time=\"6.6589409999999996\">\n<testsuite name=\"functional.spec.ts\" timestamp=\"2026-06-30T09:08:24.795Z\" hostname=\"chromium\" tests=\"5\" failures=\"0\" skipped=\"0\" time=\"5.71\" errors=\"0\">\n<testcase name=\"Dynamic UI tests (live DOM crawl) \u203a home page loads and renders\" classname=\"functional.spec.ts\" time=\"1.01\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Dynamic-UI-test-d2ee8-home-page-loads-and-renders-chromium\\test-finished-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Dynamic-UI-test-d2ee8-home-page-loads-and-renders-chromium\\trace.zip]]\n]]>\n</system-out>\n</testcase>\n<testcase name=\"Dynamic UI tests (live DOM crawl) \u203a home navigates to /register\" classname=\"functional.spec.ts\" time=\"1.476\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Dynamic-UI-test-b8ede--home-navigates-to-register-chromium\\test-finished-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Dynamic-UI-test-b8ede--home-navigates-to-register-chromium\\trace.zip]]\n]]>\n</system-out>\n</testcase>\n<testcase name=\"Dynamic UI tests (live DOM crawl) \u203a profile page loads and renders\" classname=\"functional.spec.ts\" time=\"0.881\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Dynamic-UI-test-371ff-file-page-loads-and-renders-chromium\\test-finished-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Dynamic-UI-test-371ff-file-page-loads-and-renders-chromium\\trace.zip]]\n]]>\n</system-out>\n</testcase>\n<testcase name=\"Dynamic UI tests (live DOM crawl) \u203a profile navigates to /register\" classname=\"functional.spec.ts\" time=\"1.423\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Dynamic-UI-test-08899-ofile-navigates-to-register-chromium\\test-finished-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Dynamic-UI-test-08899-ofile-navigates-to-register-chromium\\trace.zip]]\n]]>\n</system-out>\n</testcase>\n<testcase name=\"Dynamic UI tests (live DOM crawl) \u203a register page loads and renders\" classname=\"functional.spec.ts\" time=\"0.92\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Dynamic-UI-test-75639-ster-page-loads-and-renders-chromium\\test-finished-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Dynamic-UI-test-75639-ster-page-loads-and-renders-chromium\\trace.zip]]\n]]>\n</system-out>\n</testcase>\n</testsuite>\n</testsuites>\n\nTo open last HTML report run:\n\n  npx playwright show-report",
+        "output_tail": "476\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Dynamic-UI-test-b8ede--home-navigates-to-register-chromium\\test-finished-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Dynamic-UI-test-b8ede--home-navigates-to-register-chromium\\trace.zip]]\n]]>\n</system-out>\n</testcase>\n<testcase name=\"Dynamic UI tests (live DOM crawl) \u203a profile page loads and renders\" classname=\"functional.spec.ts\" time=\"0.881\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Dynamic-UI-test-371ff-file-page-loads-and-renders-chromium\\test-finished-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Dynamic-UI-test-371ff-file-page-loads-and-renders-chromium\\trace.zip]]\n]]>\n</system-out>\n</testcase>\n<testcase name=\"Dynamic UI tests (live DOM crawl) \u203a profile navigates to /register\" classname=\"functional.spec.ts\" time=\"1.423\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Dynamic-UI-test-08899-ofile-navigates-to-register-chromium\\test-finished-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Dynamic-UI-test-08899-ofile-navigates-to-register-chromium\\trace.zip]]\n]]>\n</system-out>\n</testcase>\n<testcase name=\"Dynamic UI tests (live DOM crawl) \u203a register page loads and renders\" classname=\"functional.spec.ts\" time=\"0.92\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Dynamic-UI-test-75639-ster-page-loads-and-renders-chromium\\test-finished-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Dynamic-UI-test-75639-ster-page-loads-and-renders-chromium\\trace.zip]]\n]]>\n</system-out>\n</testcase>\n</testsuite>\n</testsuites>\n\nTo open last HTML report run:\n\n  npx playwright show-report",
+        "tests_run": 5,
+        "tests_passed": 5,
+        "tests_failed": 0,
+        "executed": true,
+        "status": "passed",
+        "report_available": true,
+        "report_tool": "playwright"
+      },
+      {
+        "tool": "SELENIUM",
+        "cmd": [
+          "C:\\Windows\\system32\\cmd.exe",
+          "/c",
+          "C:\\Users\\Afzal\\.m2\\wrapper\\dists\\apache-maven-3.9.11-bin\\6mqf5t809d9geo83kj4ttckcbc\\apache-maven-3.9.11\\bin\\mvn.cmd",
+          "test"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_sec": 11.432,
+        "output": "[INFO] Scanning for projects...\r\n[INFO] \r\n[INFO] -----< com.javaapex.functional:javaapex-selenium-functional-tests >-----\r\n[INFO] Building javaapex-selenium-functional-tests 1.0.0\r\n[INFO]   from pom.xml\r\n[INFO] --------------------------------[ jar ]---------------------------------\r\n[INFO] \r\n[INFO] --- resources:3.3.1:resources (default-resources) @ javaapex-selenium-functional-tests ---\r\n[INFO] skip non existing resourceDirectory C:\\migrations\\workspace_restores\\77037e7c-ad3f-4194-b23f-a49423d596eb\\tests-20260630-090646-105ca98b\\.functional_tests\\selenium\\src\\main\\resources\r\n[INFO] \r\n[INFO] --- compiler:3.13.0:compile (default-compile) @ javaapex-selenium-functional-tests ---\r\n[INFO] No sources to compile\r\n[INFO] \r\n[INFO] --- resources:3.3.1:testResources (default-testResources) @ javaapex-selenium-functional-tests ---\r\n[INFO] skip non existing resourceDirectory C:\\migrations\\workspace_restores\\77037e7c-ad3f-4194-b23f-a49423d596eb\\tests-20260630-090646-105ca98b\\.functional_tests\\selenium\\src\\test\\resources\r\n[INFO] \r\n[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ javaapex-selenium-functional-tests ---\r\n[INFO] Recompiling the module because of changed source code.\r\n[INFO] Compiling 1 source file with javac [debug target 17] to target\\test-classes\r\n[WARNING] location of system modules is not set in conjunction with -source 17\n  not setting the location of system modules may lead to class files that cannot run on JDK 17\n    --release 17 is recommended instead of -source 17 -target 17 because it sets the location of system modules automatically\r\n[INFO] \r\n[INFO] --- surefire:3.2.5:test (default-test) @ javaapex-selenium-functional-tests ---\r\n[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider\r\n[INFO] \r\n[INFO] -------------------------------------------------------\r\n[INFO]  T E S T S\r\n[INFO] -------------------------------------------------------\r\n[INFO] Running GeneratedSeleniumFunctionalTest\r\n[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.996 s -- in GeneratedSeleniumFunctionalTest\r\n[INFO] \r\n[INFO] Results:\r\n[INFO] \r\n[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0\r\n[INFO] \r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] BUILD SUCCESS\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] Total time:  10.417 s\r\n[INFO] Finished at: 2026-06-30T14:38:42+05:30\r\n[INFO] ------------------------------------------------------------------------\r\nWARNING: A terminally deprecated method in sun.misc.Unsafe has been called\nWARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/C:/Users/Afzal/.m2/wrapper/dists/apache-maven-3.9.11-bin/6mqf5t809d9geo83kj4ttckcbc/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)\nWARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner\nWARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release\r\nSLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\r\nSLF4J: Defaulting to no-operation (NOP) logger implementation\r\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\r\nJun 30, 2026 2:38:35 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 30, 2026 2:38:35 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.199. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJun 30, 2026 2:38:37 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 30, 2026 2:38:37 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.199. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJun 30, 2026 2:38:38 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 30, 2026 2:38:38 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.199. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJun 30, 2026 2:38:40 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 30, 2026 2:38:40 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.199. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJun 30, 2026 2:38:41 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 30, 2026 2:38:41 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.199. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.",
+        "output_tail": "omiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.199. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJun 30, 2026 2:38:40 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 30, 2026 2:38:40 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.199. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJun 30, 2026 2:38:41 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 30, 2026 2:38:41 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.199. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.",
+        "tests_run": 5,
+        "tests_passed": 5,
+        "tests_failed": 0,
+        "executed": true,
+        "status": "passed",
+        "report_available": true,
+        "report_tool": "allure",
+        "report_url": "/allure-report"
+      },
+      {
+        "tool": "MOCK_MVC",
+        "cmd": [
+          "C:\\Users\\Afzal\\.m2\\wrapper\\dists\\apache-maven-3.9.11-bin\\6mqf5t809d9geo83kj4ttckcbc\\apache-maven-3.9.11\\bin\\mvn.cmd",
+          "-Dtest=GeneratedMockMvcFunctionalTest",
+          "test"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_sec": 2.042,
+        "output": "[INFO] Scanning for projects...\r\n[INFO] \r\n[INFO] ------------------------< com.example:project >-------------------------\r\n[INFO] Building project 0.0.1-SNAPSHOT\r\n[INFO]   from pom.xml\r\n[INFO] --------------------------------[ jar ]---------------------------------\r\n[INFO] \r\n[INFO] --- resources:3.3.1:resources (default-resources) @ project ---\r\n[INFO] Copying 1 resource from src\\main\\resources to target\\classes\r\n[INFO] Copying 0 resource from src\\main\\resources to target\\classes\r\n[INFO] \r\n[INFO] --- compiler:3.11.0:compile (default-compile) @ project ---\r\n[INFO] Nothing to compile - all classes are up to date\r\n[INFO] \r\n[INFO] --- resources:3.3.1:testResources (default-testResources) @ project ---\r\n[INFO] skip non existing resourceDirectory C:\\migrations\\migration_job_copies\\7dc7666b7d8e48428ac0aa1e58d12b1c-original\\src\\test\\resources\r\n[INFO] \r\n[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ project ---\r\n[INFO] Nothing to compile - all classes are up to date\r\n[INFO] \r\n[INFO] --- surefire:3.1.2:test (default-test) @ project ---\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] BUILD FAILURE\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] Total time:  1.010 s\r\n[INFO] Finished at: 2026-06-30T14:38:52+05:30\r\n[INFO] ------------------------------------------------------------------------\r\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.1.2:test (default-test) on project project: No tests matching pattern \"GeneratedMockMvcFunctionalTest\" were executed! (Set -Dsurefire.failIfNoSpecifiedTests=false to ignore this error.) -> [Help 1]\r\n[ERROR] \r\n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\r\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\r\n[ERROR] \r\n[ERROR] For more information about the errors and possible solutions, please read the following articles:\r\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\r\nWARNING: A terminally deprecated method in sun.misc.Unsafe has been called\nWARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/C:/Users/Afzal/.m2/wrapper/dists/apache-maven-3.9.11-bin/6mqf5t809d9geo83kj4ttckcbc/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)\nWARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner\nWARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release",
+        "output_tail": " are up to date\r\n[INFO] \r\n[INFO] --- surefire:3.1.2:test (default-test) @ project ---\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] BUILD FAILURE\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] Total time:  1.010 s\r\n[INFO] Finished at: 2026-06-30T14:38:52+05:30\r\n[INFO] ------------------------------------------------------------------------\r\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.1.2:test (default-test) on project project: No tests matching pattern \"GeneratedMockMvcFunctionalTest\" were executed! (Set -Dsurefire.failIfNoSpecifiedTests=false to ignore this error.) -> [Help 1]\r\n[ERROR] \r\n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\r\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\r\n[ERROR] \r\n[ERROR] For more information about the errors and possible solutions, please read the following articles:\r\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\r\nWARNING: A terminally deprecated method in sun.misc.Unsafe has been called\nWARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/C:/Users/Afzal/.m2/wrapper/dists/apache-maven-3.9.11-bin/6mqf5t809d9geo83kj4ttckcbc/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)\nWARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner\nWARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release",
+        "tests_run": 0,
+        "tests_passed": 0,
+        "tests_failed": 0,
+        "executed": true,
+        "status": "failed"
+      },
+      {
+        "tool": "MOCK_MVC_EXISTING",
+        "cmd": [
+          "C:\\Users\\Afzal\\.m2\\wrapper\\dists\\apache-maven-3.9.11-bin\\6mqf5t809d9geo83kj4ttckcbc\\apache-maven-3.9.11\\bin\\mvn.cmd",
+          "-Dtest=ProjectApplicationTests",
+          "test"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_sec": 6.051,
+        "output": "[INFO] Scanning for projects...\r\n[INFO] \r\n[INFO] ------------------------< com.example:project >-------------------------\r\n[INFO] Building project 0.0.1-SNAPSHOT\r\n[INFO]   from pom.xml\r\n[INFO] --------------------------------[ jar ]---------------------------------\r\n[INFO] \r\n[INFO] --- resources:3.3.1:resources (default-resources) @ project ---\r\n[INFO] Copying 1 resource from src\\main\\resources to target\\classes\r\n[INFO] Copying 0 resource from src\\main\\resources to target\\classes\r\n[INFO] \r\n[INFO] --- compiler:3.11.0:compile (default-compile) @ project ---\r\n[INFO] Nothing to compile - all classes are up to date\r\n[INFO] \r\n[INFO] --- resources:3.3.1:testResources (default-testResources) @ project ---\r\n[INFO] skip non existing resourceDirectory C:\\migrations\\migration_job_copies\\7dc7666b7d8e48428ac0aa1e58d12b1c-original\\src\\test\\resources\r\n[INFO] \r\n[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ project ---\r\n[INFO] Nothing to compile - all classes are up to date\r\n[INFO] \r\n[INFO] --- surefire:3.1.2:test (default-test) @ project ---\r\n[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider\r\n[INFO] \r\n[INFO] -------------------------------------------------------\r\n[INFO]  T E S T S\r\n[INFO] -------------------------------------------------------\r\n[INFO] Running com.example.project.ProjectApplicationTests\r\n14:38:54.674 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.example.project.ProjectApplicationTests]: ProjectApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.\r\n14:38:54.755 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.example.project.ProjectApplication for test class com.example.project.ProjectApplicationTests\r\n14:38:54.863 [main] INFO org.springframework.boot.devtools.restart.RestartApplicationListener -- Restart disabled due to context in which it is running\r\n\r\n  .   ____          _            __ _ _\r\n /\\\\ / ___'_ __ _ _(_)_ __  __ _ \\ \\ \\ \\\r\n( ( )\\___ | '_ | '_| | '_ \\/ _` | \\ \\ \\ \\\r\n \\\\/  ___)| |_)| | | | | || (_| |  ) ) ) )\r\n  '  |____| .__|_| |_|_| |_\\__, | / / / /\r\n =========|_|==============|___/=/_/_/_/\r\n :: Spring Boot ::                (v3.2.0)\r\n\r\n2026-06-30T14:38:55.042+05:30  INFO 14928 --- [           main] c.e.project.ProjectApplicationTests      : Starting ProjectApplicationTests using Java 25.0.3 with PID 14928 (started by Afzal in C:\\migrations\\migration_job_copies\\7dc7666b7d8e48428ac0aa1e58d12b1c-original)\r\n2026-06-30T14:38:55.043+05:30  INFO 14928 --- [           main] c.e.project.ProjectApplicationTests      : No active profile set, falling back to 1 default profile: \"default\"\r\n2026-06-30T14:38:55.485+05:30  INFO 14928 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.\r\n2026-06-30T14:38:55.527+05:30  INFO 14928 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 36 ms. Found 1 JPA repository interface.\r\n2026-06-30T14:38:55.863+05:30  INFO 14928 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]\r\n2026-06-30T14:38:55.904+05:30  INFO 14928 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.3.1.Final\r\n2026-06-30T14:38:55.928+05:30  INFO 14928 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled\r\n2026-06-30T14:38:56.121+05:30  INFO 14928 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer\r\n2026-06-30T14:38:56.141+05:30  INFO 14928 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...\r\n2026-06-30T14:38:56.306+05:30  INFO 14928 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:testdb user=SA\r\n2026-06-30T14:38:56.307+05:30  INFO 14928 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.\r\n2026-06-30T14:38:56.332+05:30  WARN 14928 --- [           main] org.hibernate.orm.deprecation            : HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)\r\n2026-06-30T14:38:56.853+05:30  INFO 14928 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)\r\nHibernate: create table users (id bigint not null, address TEXT, dob date, email TEXT not null, firstname TEXT not null, lastname TEXT not null, password TEXT not null, phone TEXT, primary key (id))\r\nHibernate: alter table if exists users drop constraint if exists user_email_unique\r\nHibernate: alter table if exists users add constraint user_email_unique unique (email)\r\nHibernate: create sequence user_sequence start with 1 increment by 1\r\n2026-06-30T14:38:56.900+05:30  INFO 14928 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'\r\n2026-06-30T14:38:57.078+05:30  INFO 14928 --- [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.\r\n2026-06-30T14:38:57.434+05:30  WARN 14928 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning\r\n2026-06-30T14:38:57.634+05:30  INFO 14928 --- [           main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:testdb'\r\n2026-06-30T14:38:57.675+05:30  INFO 14928 --- [           main] c.e.project.ProjectApplicationTests      : Started ProjectApplicationTests in 2.82 seconds (process running for 3.493)\r\n[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.401 s -- in com.example.project.ProjectApplicationTests\r\n[INFO] \r\n[INFO] Results:\r\n[INFO] \r\n[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0\r\n[INFO] \r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] BUILD SUCCESS\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] Total time:  5.041 s\r\n[INFO] Finished at: 2026-06-30T14:38:58+05:30\r\n[INFO] ------------------------------------------------------------------------\r\nWARNING: A terminally deprecated method in sun.misc.Unsafe has been called\nWARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/C:/Users/Afzal/.m2/wrapper/dists/apache-maven-3.9.11-bin/6mqf5t809d9geo83kj4ttckcbc/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)\nWARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner\nWARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release\r\nWARNING: A restricted method in java.lang.System has been called\r\nWARNING: java.lang.System::load has been called by org.apache.tomcat.jni.Library in an unnamed module (file:/C:/Users/Afzal/.m2/repository/org/apache/tomcat/embed/tomcat-embed-core/10.1.16/tomcat-embed-core-10.1.16.jar)\r\nWARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module\r\nWARNING: Restricted methods will be blocked in a future release unless native access is enabled\r\n\r\nWARNING: A Java agent has been loaded dynamically (C:\\Users\\Afzal\\.m2\\repository\\net\\bytebuddy\\byte-buddy-agent\\1.14.10\\byte-buddy-agent-1.14.10.jar)\r\nWARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning\r\nWARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information\r\nWARNING: Dynamic loading of agents will be disallowed by default in a future release\r\nOpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended",
+        "output_tail": "\nWARNING: A terminally deprecated method in sun.misc.Unsafe has been called\nWARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/C:/Users/Afzal/.m2/wrapper/dists/apache-maven-3.9.11-bin/6mqf5t809d9geo83kj4ttckcbc/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)\nWARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner\nWARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release\r\nWARNING: A restricted method in java.lang.System has been called\r\nWARNING: java.lang.System::load has been called by org.apache.tomcat.jni.Library in an unnamed module (file:/C:/Users/Afzal/.m2/repository/org/apache/tomcat/embed/tomcat-embed-core/10.1.16/tomcat-embed-core-10.1.16.jar)\r\nWARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module\r\nWARNING: Restricted methods will be blocked in a future release unless native access is enabled\r\n\r\nWARNING: A Java agent has been loaded dynamically (C:\\Users\\Afzal\\.m2\\repository\\net\\bytebuddy\\byte-buddy-agent\\1.14.10\\byte-buddy-agent-1.14.10.jar)\r\nWARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning\r\nWARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information\r\nWARNING: Dynamic loading of agents will be disallowed by default in a future release\r\nOpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended",
+        "tests_run": 1,
+        "tests_passed": 1,
+        "tests_failed": 0,
+        "executed": true,
+        "status": "passed",
+        "test_type": "existing"
+      }
+    ]
+  }
+}

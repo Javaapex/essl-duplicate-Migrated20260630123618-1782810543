@@ -1,0 +1,143 @@
+{
+  "baseUrl": "http://localhost:61069",
+  "pages": [
+    {
+      "route": "/",
+      "url": "http://localhost:61069/",
+      "ok": true,
+      "status": 200,
+      "title": "ESSL Login System",
+      "bodyText": "Sign in to your account\nLOGIN\n\nDon't have an account? Click here to register",
+      "headings": [
+        "Sign in to your account"
+      ],
+      "links": [
+        {
+          "text": "Click here to register",
+          "href": "/register"
+        }
+      ],
+      "buttons": [
+        "Login"
+      ],
+      "inputs": [
+        {
+          "name": "",
+          "id": "",
+          "type": "email",
+          "placeholder": "Enter email"
+        },
+        {
+          "name": "",
+          "id": "",
+          "type": "password",
+          "placeholder": "Enter password"
+        }
+      ],
+      "forms": [],
+      "hasError": false
+    },
+    {
+      "route": "/profile",
+      "url": "http://localhost:61069/profile",
+      "ok": true,
+      "status": 200,
+      "title": "ESSL Login System",
+      "bodyText": "Sign in to your account\nLOGIN\n\nDon't have an account? Click here to register",
+      "headings": [
+        "Sign in to your account"
+      ],
+      "links": [
+        {
+          "text": "Click here to register",
+          "href": "/register"
+        }
+      ],
+      "buttons": [
+        "Login"
+      ],
+      "inputs": [
+        {
+          "name": "",
+          "id": "",
+          "type": "email",
+          "placeholder": "Enter email"
+        },
+        {
+          "name": "",
+          "id": "",
+          "type": "password",
+          "placeholder": "Enter password"
+        }
+      ],
+      "forms": [],
+      "hasError": false
+    },
+    {
+      "route": "/register",
+      "url": "http://localhost:61069/register",
+      "ok": true,
+      "status": 200,
+      "title": "ESSL Login System",
+      "bodyText": "Registration\nREGISTER\n\nAlready have an account? Login here",
+      "headings": [
+        "Registration"
+      ],
+      "links": [
+        {
+          "text": "Login here",
+          "href": "/"
+        }
+      ],
+      "buttons": [
+        "Register"
+      ],
+      "inputs": [
+        {
+          "name": "",
+          "id": "",
+          "type": "text",
+          "placeholder": "Firstname"
+        },
+        {
+          "name": "",
+          "id": "",
+          "type": "text",
+          "placeholder": "Lastname"
+        },
+        {
+          "name": "",
+          "id": "",
+          "type": "email",
+          "placeholder": "Email"
+        },
+        {
+          "name": "",
+          "id": "",
+          "type": "password",
+          "placeholder": "Password"
+        },
+        {
+          "name": "",
+          "id": "",
+          "type": "date",
+          "placeholder": "Birthdate"
+        },
+        {
+          "name": "",
+          "id": "",
+          "type": "text",
+          "placeholder": "Phone"
+        },
+        {
+          "name": "",
+          "id": "",
+          "type": "text",
+          "placeholder": "Address"
+        }
+      ],
+      "forms": [],
+      "hasError": false
+    }
+  ]
+}

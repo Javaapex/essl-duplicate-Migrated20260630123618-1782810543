@@ -1,0 +1,9 @@
+{
+  "baseUrl": "http://localhost:61069",
+  "routes": [
+    "/",
+    "/profile",
+    "/register"
+  ],
+  "outputPath": "C:\\migrations\\workspace_restores\\77037e7c-ad3f-4194-b23f-a49423d596eb\\tests-20260630-090646-105ca98b\\.functional_tests\\playwright\\_ui_crawl_report.json"
+}
